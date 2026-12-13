@@ -1,0 +1,6 @@
+build/
+build-xcode/
+.vscode/
+.idea/
+.DS_Store
+__pycache__/
