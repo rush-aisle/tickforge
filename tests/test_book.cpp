@@ -11,3 +11,12 @@ TEST(Book, BuyMeetsSellMakesOneTrade) {
     EXPECT_EQ(trades[0].taker, 2u);
     EXPECT_EQ(trades[0].maker, 1u);
 }
+
+TEST(Book, PartialFillLeavesRemainder) {
+    OrderBook book;
+    book.add_limit(1, Side::Sell, 100, 10); 
+    book.add_limit(2, Side::Buy, 100, 4);    
+    auto trades = book.add_limit(3, Side::Buy, 100, 10);  
+    ASSERT_EQ(trades.size(), 1u);
+    EXPECT_EQ(trades[0].qty, 6);              
+}
