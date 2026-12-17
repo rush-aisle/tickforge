@@ -43,3 +43,14 @@ TEST(Book, BuyTakesCheapestSellerFirst) {
     EXPECT_EQ(trades[1].qty, 5);
     EXPECT_EQ(trades[1].price, 101);
 }
+
+TEST(Book, UnmatchedBuyerWaits) {
+    OrderBook book;
+    book.add_limit(1, Side::Buy, 99, 10);                 
+    auto trades = book.add_limit(2, Side::Sell, 99, 10);  
+
+    ASSERT_EQ(trades.size(), 1u);
+    EXPECT_EQ(trades[0].maker, 1u);
+    EXPECT_EQ(trades[0].taker, 2u);
+    EXPECT_EQ(trades[0].price, 99);
+}
