@@ -20,3 +20,11 @@ TEST(Book, PartialFillLeavesRemainder) {
     ASSERT_EQ(trades.size(), 1u);
     EXPECT_EQ(trades[0].qty, 6);              
 }
+
+TEST(Book, FilledSellerIsRemoved) {
+    OrderBook book;
+    book.add_limit(1, Side::Sell, 100, 10);
+    book.add_limit(2, Side::Buy, 100, 10);               
+    auto trades = book.add_limit(3, Side::Buy, 100, 5);  
+    EXPECT_EQ(trades.size(), 0u);
+}
