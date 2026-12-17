@@ -1,19 +1,27 @@
 #include "tickforge/order_book.hpp"
+#include <algorithm>
 
 std::vector<Trade> OrderBook::add_limit(OrderId id, Side side, Price price, Qty qty) {
+    std::vector<Trade> trades;
+
     if (side == Side::Sell) {
-        has_sell_ = true;
-        sell_id_ = id;
-        sell_price_ = price;
-        sell_qty_ = qty;
-        return {};
+        asks_[price].push_back({id, qty});
+        return trades;
     }
 
-    if (has_sell_ && price >= sell_price_) {
-        Qty traded = std::min(qty, sell_qty_);
-        sell_qty_ -= traded;
-        if(sell_qty_ == 0) { has_sell_ = false; }
-        return { Trade{id, sell_id_, sell_price_, traded} };
+    while (qty > 0 && !asks_.empty()) {
+        auto best = asks_.begin();
+        if (best->first > price) break;
+
+        Order& seller = best->second.front();
+        Qty traded = std::min(qty, seller.qty);
+        trades.push_back({id, seller.id, best->first, traded});
+
+        qty -= traded;
+        seller.qty -= traded;
+
+        if (seller.qty == 0) best->second.pop_front();
+        if (best->second.empty()) asks_.erase(best);
     }
-    return {};
+    return trades;
 }
