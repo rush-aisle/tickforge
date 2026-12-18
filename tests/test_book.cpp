@@ -54,3 +54,12 @@ TEST(Book, UnmatchedBuyerWaits) {
     EXPECT_EQ(trades[0].taker, 2u);
     EXPECT_EQ(trades[0].price, 99);
 }
+
+TEST(Book, CancelledOrderDoesNotTrade) {
+    OrderBook book;
+    book.add_limit(1, Side::Sell, 100, 10);
+    EXPECT_TRUE(book.cancel(1));              
+    auto trades = book.add_limit(2, Side::Buy, 100, 10);
+    EXPECT_EQ(trades.size(), 0u);
+    EXPECT_FALSE(book.cancel(1));         
+}
