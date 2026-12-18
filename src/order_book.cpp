@@ -56,7 +56,7 @@ std::vector<Trade> OrderBook::add_limit(OrderId id, Side side, Price price, Qty 
 
 bool OrderBook::cancel(OrderId id) {
     auto found = index_.find(id);
-    if (found == index_.end()) return false;
+    if (found == index_.end()) { return false; }
 
     Location loc = found->second;
     if (loc.side == Side::Buy) {

@@ -11,10 +11,10 @@ FetchContent_MakeAvailable(googletest)
 add_compile_options(-Wall -Wextra -Wpedantic)
 enable_testing()
 
-add_library(tickforge src/order_book.cpp)
+add_library(tickforge src/order_book.cpp src/reference_book.cpp)
 target_include_directories(tickforge PUBLIC include)
 
-add_executable(tests tests/test_book.cpp)
+add_executable(tests tests/test_book.cpp tests/test_reference.cpp)
 target_link_libraries(tests tickforge GTest::gtest_main)
 include(GoogleTest)
 gtest_discover_tests(tests)
