@@ -63,3 +63,12 @@ TEST(Book, CancelledOrderDoesNotTrade) {
     EXPECT_EQ(trades.size(), 0u);
     EXPECT_FALSE(book.cancel(1));         
 }
+
+TEST(Book, CancelledBuyerDoesNotTrade) {
+    OrderBook book;
+    book.add_limit(1, Side::Buy, 100, 10);
+    EXPECT_TRUE(book.cancel(1));
+    auto trades = book.add_limit(2, Side::Sell, 100, 10);
+    EXPECT_EQ(trades.size(), 0u);
+    EXPECT_FALSE(book.cancel(1));
+}
